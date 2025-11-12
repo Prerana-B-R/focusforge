@@ -1,0 +1,192 @@
+/* ===== fonts =====
+   using Google Fonts link in HTML <head> is recommended:
+   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+   Rubik = UI / headings, Merriweather = readable body serif for long text
+*/
+
+:root{
+  /* default (energetic) palette -- overridable by body.theme-* classes */
+  --bg-gradient-a: #ff9a9e;
+  --bg-gradient-b: #fad0c4;
+  --bg-gradient-c: #a1c4fd;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --card: rgba(255,255,255,0.14);
+  --muted: rgba(240,248,255,0.9);
+  --text: #06121a;
+
+  /* sizing */
+  --base-font: 16px;
+  --ui-radius: 12px;
+  --glass: rgba(255,255,255,0.07);
+}
+
+/* ---- larger, more legible typography ---- */
+html,body{height:100%;margin:0;font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial; font-size:var(--base-font); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+body {line-height:1.45; font-weight:400;}
+
+/* Use a longer-read font for paragraphs if you prefer:
+   e.g. set .muted { font-family: 'Merriweather', serif; } for paragraphs
+*/
+
+/* ===== Background: animated multicolor gradient + floating blobs + subtle noise ===== */
+body{
+  background: linear-gradient(-45deg, var(--bg-gradient-a), var(--bg-gradient-b), var(--bg-gradient-c));
+  background-size: 600% 600%;
+  animation: bgShift 20s linear infinite;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* main gradient motion */
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  33% { background-position: 50% 20%; }
+  66% { background-position: 80% 60%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* glowing animated blobs using fixed pseudo-elements so they feel distant */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* top-left soft orb */
+body::before {
+  background:
+    radial-gradient(600px 400px at 10% 20%, rgba(255,255,255,0.12), transparent 18%),
+    radial-gradient(420px 300px at 30% 10%, rgba(255,255,255,0.06), transparent 25%);
+  transform: translate3d(0,0,0);
+  animation: floatOrb 14s ease-in-out infinite alternate;
+  mix-blend-mode: overlay;
+}
+
+/* bottom-right colorful orb */
+body::after {
+  background:
+    radial-gradient(700px 500px at 85% 85%, rgba(255,255,255,0.10), transparent 20%),
+    radial-gradient(420px 320px at 75% 95%, rgba(255,255,255,0.06), transparent 26%);
+  animation: floatOrbAlt 18s ease-in-out infinite alternate;
+  mix-blend-mode: overlay;
+}
+
+@keyframes floatOrb {
+  0% { transform: translateY(0px) scale(1); filter: blur(0px); }
+  100% { transform: translateY(-22px) scale(1.03); filter: blur(6px); }
+}
+@keyframes floatOrbAlt {
+  0% { transform: translateY(0px) scale(1); filter: blur(1px); }
+  100% { transform: translateY(18px) scale(1.02); filter: blur(8px); }
+}
+
+/* subtle moving diagonal light stripe (gives depth) */
+.background-stripe {
+  position: fixed;
+  top: -15%;
+  left: -20%;
+  width: 160%;
+  height: 140%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%);
+  transform: rotate(-12deg);
+  pointer-events: none;
+  z-index: -2;
+  animation: stripeMove 10s linear infinite;
+  mix-blend-mode: overlay;
+  opacity: 0.9;
+}
+@keyframes stripeMove {
+  0% { transform: translateX(-6%) rotate(-12deg); }
+  50% { transform: translateX(6%) rotate(-12deg); }
+  100% { transform: translateX(-6%) rotate(-12deg); }
+}
+
+/* noise texture (very subtle) */
+.noise-layer {
+  position: fixed;
+  inset: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence baseFrequency="0.8" numOctaves="1" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.02"/></svg>');
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== layout styles (unchanged but with improved contrast) ===== */
+.container { max-width:1200px; margin:28px auto; padding:20px; display:grid; grid-template-columns:1fr 360px; gap:22px; }
+header { grid-column:1/-1; display:flex; align-items:center; gap:14px; color: #fff; text-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+.logo{ width:62px; height:62px; border-radius:14px; background: linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px; color:#fff; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+h1{ margin:0; font-size:24px; font-weight:700; letter-spacing:0.4px; }
+.lead{ margin:0; color: rgba(255,255,255,0.95); font-family:'Merriweather', serif; font-weight:300; font-size:15px; }
+
+/* cards */
+main, aside.side { background: rgba(255,255,255,0.06); padding:18px; border-radius: calc(var(--ui-radius)); backdrop-filter: blur(8px); box-shadow: 0 10px 40px rgba(11,16,30,0.36); color: #0b1220; }
+.card { background: rgba(255,255,255,0.9); border-radius: 12px; padding:12px 14px; border: 1px solid rgba(12,18,30,0.04); transition: transform .18s ease, box-shadow .18s ease; }
+.card h3 { margin:0 0 6px 0; font-family:'Rubik',sans-serif; font-weight:500; color:var(--text); }
+.muted { color: rgba(12,18,30,0.7); font-size:13px; font-family:'Merriweather', serif; }
+
+/* improved button visibility */
+.btn { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color: white; padding:10px 14px; border-radius:10px; font-weight:600; border:none; cursor:pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
+.btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: #fff; }
+
+/* planner and planner items */
+.planner-controls { display:flex; gap:8px; margin-top:10px; }
+input[type="text"], input[type="time"], select { padding:10px; border-radius:10px; border:none; background: rgba(255,255,255,0.9); color:var(--text); font-weight:500; outline:none; }
+.plan-item { display:flex; justify-content:space-between; align-items:center; padding:10px; margin-top:8px; border-radius:8px; background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,245,245,0.94)); box-shadow: 0 4px 12px rgba(7,12,20,0.06); }
+.plan-item.done { opacity:0.6; text-decoration:line-through; }
+
+/* flashcard visuals */
+.flashcard { height:160px; display:flex; align-items:center; justify-content:center; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.96)); color:var(--text); font-size:18px; font-weight:600; box-shadow: 0 8px 24px rgba(7,14,26,0.08); cursor:pointer; transition:transform .22s ease, box-shadow .22s ease; }
+.flashcard:active{ transform:translateY(2px); }
+
+/* quiz choices */
+.choice { padding:10px; border-radius:8px; background: rgba(255,255,255,0.96); border: 1px solid rgba(12,18,30,0.04); color:var(--text); margin-top:8px; cursor:pointer; }
+.choice.correct{ background: linear-gradient(90deg,#dff6e9,#e9fff3); outline:2px solid rgba(34,197,94,0.24);}
+.choice.wrong{ background: linear-gradient(90deg,#ffecec,#fff1f1); outline:2px solid rgba(239,68,68,0.16); }
+
+/* responsive tweaks */
+@media (max-width:980px){
+  .container{ grid-template-columns:1fr; padding:16px; }
+  .grid{ grid-template-columns: 1fr; gap:12px; }
+  .logo{ width:52px; height:52px; font-size:18px; }
+}
+
+/* ===== THEMES: Calm & Focus alternatives =====
+   Apply by toggling the class on <body>:
+   <body class="theme-calm"> or <body class="theme-focus">
+*/
+
+/* CALM theme: soft blues & greens */
+body.theme-calm {
+  --bg-gradient-a: #c2e9fb;
+  --bg-gradient-b: #a1c4fd;
+  --bg-gradient-c: #d4fc79;
+  --accent: #16a34a;
+  --accent-2: #06b6d4;
+  --card: rgba(255,255,255,0.9);
+  --text: #06202b;
+}
+
+/* FOCUS theme: deeper teal + amber for high contrast attention */
+body.theme-focus {
+  --bg-gradient-a: #00b4d8;
+  --bg-gradient-b: #90e0ef;
+  --bg-gradient-c: #ffd166;
+  --accent: #0ea5a3;
+  --accent-2: #f59e0b;
+  --card: rgba(255,255,255,0.94);
+  --text: #051923;
+}
+
+/* ENERGETIC theme (default): vibrant pastels */
+body.theme-energetic {
+  --bg-gradient-a: #ff9a9e;
+  --bg-gradient-b: #fad0c4;
+  --bg-gradient-c: #a1c4fd;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --card: rgba(255,255,255,0.9);
+  --text: #0b1220;
+}

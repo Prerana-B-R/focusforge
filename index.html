@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FocusForge — Build Strong Study Habits</title>
+
+  <!-- Favicon (replace with your file at repo root if you add one) -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- SEO -->
+  <meta name="description" content="FocusForge — a modern interactive platform that helps students plan, revise, and prepare effectively for exams." />
+  <meta name="keywords" content="FocusForge, study planner, flashcards, quiz app, student learning, productivity, exam preparation, revision tool" />
+  <meta name="author" content="FocusForge Team" />
+
+  <!-- Open Graph (optional but helpful) -->
+  <meta property="og:title" content="FocusForge — Build Strong Study Habits" />
+  <meta property="og:description" content="Organize your study plan, practice flashcards, and boost your focus with FocusForge." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+  /* ===== embedded styles for single-file convenience ===== */
+  :root{
+    --bg-gradient-a: #ff9a9e;
+    --bg-gradient-b: #fad0c4;
+    --bg-gradient-c: #a1c4fd;
+    --accent: #7c3aed;
+    --accent-2: #06b6d4;
+    --card: rgba(255,255,255,0.14);
+    --muted: rgba(240,248,255,0.9);
+    --text: #06121a;
+    --base-font: 16px;
+    --ui-radius: 12px;
+    --glass: rgba(255,255,255,0.07);
+  }
+  html,body{height:100%;margin:0;font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial;font-size:var(--base-font);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{line-height:1.45;font-weight:400;position:relative;overflow-x:hidden}
+
+  /* Animated multicolor gradient + moving blobs + subtle noise */
+  body{background: linear-gradient(-45deg,var(--bg-gradient-a),var(--bg-gradient-b),var(--bg-gradient-c));background-size: 600% 600%;animation: bgShift 20s linear infinite}
+  @keyframes bgShift{0%{background-position:0% 50%}33%{background-position:50% 20%}66%{background-position:80% 60%}100%{background-position:0% 50%}}
+
+  body::before, body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+  body::before{background:radial-gradient(600px 400px at 10% 20%,rgba(255,255,255,0.12),transparent 18%), radial-gradient(420px 300px at 30% 10%,rgba(255,255,255,0.06),transparent 25%);transform:translate3d(0,0,0);animation:floatOrb 14s ease-in-out infinite alternate;mix-blend-mode:overlay}
+  body::after{background:radial-gradient(700px 500px at 85% 85%,rgba(255,255,255,0.10),transparent 20%),radial-gradient(420px 320px at 75% 95%,rgba(255,255,255,0.06),transparent 26%);animation:floatOrbAlt 18s ease-in-out infinite alternate;mix-blend-mode:overlay}
+  @keyframes floatOrb{0%{transform:translateY(0px) scale(1);filter:blur(0px)}100%{transform:translateY(-22px) scale(1.03);filter:blur(6px)}}
+  @keyframes floatOrbAlt{0%{transform:translateY(0px) scale(1);filter:blur(1px)}100%{transform:translateY(18px) scale(1.02);filter:blur(8px)}}
+
+  .background-stripe{position:fixed;top:-15%;left:-20%;width:160%;height:140%;background:linear-gradient(120deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%);transform:rotate(-12deg);pointer-events:none;z-index:-2;animation: stripeMove 10s linear infinite;mix-blend-mode: overlay;opacity:0.9}
+  @keyframes stripeMove{0%{transform:translateX(-6%) rotate(-12deg)}50%{transform:translateX(6%) rotate(-12deg)}100%{transform:translateX(-6%) rotate(-12deg)}}
+
+  .noise-layer{position:fixed;inset:0;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence baseFrequency="0.8" numOctaves="1" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.02"/></svg>');mix-blend-mode:overlay;pointer-events:none;z-index:-1}
+
+  .container{max-width:1200px;margin:28px auto;padding:20px;display:grid;grid-template-columns:1fr 360px;gap:22px}
+  header{grid-column:1/-1;display:flex;align-items:center;gap:14px;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,0.35)}
+  .logo{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.3)}
+  h1{margin:0;font-size:24px;font-weight:700;letter-spacing:0.4px}
+  .lead{margin:0;color:rgba(255,255,255,0.95);font-family:'Merriweather',serif;font-weight:300;font-size:15px}
+
+  main, aside.side{background:rgba(255,255,255,0.06);padding:18px;border-radius:calc(var(--ui-radius));backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(11,16,30,0.36);color:#0b1220}
+  .card{background:rgba(255,255,255,0.9);border-radius:12px;padding:12px 14px;border:1px solid rgba(12,18,30,0.04);transition:transform .18s ease,box-shadow .18s ease}
+  .card h3{margin:0 0 6px 0;font-family:'Rubik',sans-serif;font-weight:500;color:var(--text)}
+  .muted{color:rgba(12,18,30,0.7);font-size:13px;font-family:'Merriweather',serif}
+
+  .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 14px;border-radius:10px;font-weight:600;border:none;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,0.18)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.14);color:#fff}
+  .planner-controls{display:flex;gap:8px;margin-top:10px}
+  input[type=text], input[type=time], select{padding:10px;border-radius:10px;border:none;background:rgba(255,255,255,0.9);color:var(--text);font-weight:500;outline:none}
+
+  .plan-item{display:flex;justify-content:space-between;align-items:center;padding:10px;margin-top:8px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(245,245,245,0.94));box-shadow:0 4px 12px rgba(7,12,20,0.06)}
+  .plan-item.done{opacity:0.6;text-decoration:line-through}
+
+  .flashcard{height:160px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(250,250,250,0.96));color:var(--text);font-size:18px;font-weight:600;box-shadow:0 8px 24px rgba(7,14,26,0.08);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+  .flashcard:active{transform:translateY(2px)}
+  .card-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+
+  .choice{Padding:10px;border-radius:8px;background:rgba(255,255,255,0.96);border:1px solid rgba(12,18,30,0.04);color:var(--text);margin-top:8px;cursor:pointer}
+  .choice.correct{background:linear-gradient(90deg,#dff6e9,#e9fff3);outline:2px solid rgba(34,197,94,0.24)}
+  .choice.wrong{background:linear-gradient(90deg,#ffecec,#fff1f1);outline:2px solid rgba(239,68,68,0.16)}
+
+  .progress{height:10px;background:rgba(255,255,255,0.85);border-radius:999px;overflow:hidden}
+  .progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .25s ease}
+  .small-muted{color:rgba(12,18,30,0.6);font-size:12px}
+  .stats{display:flex;gap:12px;align-items:center}
+  .stat{background:rgba(255,255,255,0.94);padding:10px;border-radius:10px;text-align:center;flex:1}
+
+  @media (max-width:980px){.container{grid-template-columns:1fr;padding:16px}.grid{grid-template-columns:1fr}.logo{width:52px;height:52px}}
+
+  /* THEMES */
+  body.theme-calm{--bg-gradient-a:#c2e9fb;--bg-gradient-b:#a1c4fd;--bg-gradient-c:#d4fc79;--accent:#16a34a;--accent-2:#06b6d4;--card:rgba(255,255,255,0.9);--text:#06202b}
+  body.theme-focus{--bg-gradient-a:#00b4d8;--bg-gradient-b:#90e0ef;--bg-gradient-c:#ffd166;--accent:#0ea5a3;--accent-2:#f59e0b;--card:rgba(255,255,255,0.94);--text:#051923}
+  body.theme-energetic{--bg-gradient-a:#ff9a9e;--bg-gradient-b:#fad0c4;--bg-gradient-c:#a1c4fd;--accent:#7c3aed;--accent-2:#06b6d4;--card:rgba(255,255,255,0.9);--text:#0b1220}
+  </style>
+</head>
+<body>
+  <div class="background-stripe" aria-hidden="true"></div>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">FF</div>
+        <div>
+          <h1>FocusForge</h1>
+          <p class="lead">Forge your focus — plan, practice, and perform your best every day.</p>
+        </div>
+      </div>
+
+      <div id="themeSwitcher" style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button class="btn ghost" data-theme="theme-energetic" title="Energetic">🎨 Energetic</button>
+        <button class="btn ghost" data-theme="theme-calm" title="Calm">🌊 Calm</button>
+        <button class="btn ghost" data-theme="theme-focus" title="Focus">🎯 Focus</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid">
+        <div class="card full">
+          <h3>Welcome to FocusForge!</h3>
+          <p class="muted">Your personal study forge — create focus, sharpen skills, and strengthen consistency. Choose a theme, load sample content, and start preparing smarter.</p>
+          <button id="getStarted" class="btn" style="margin-top:10px">Get Started</button>
+        </div>
+
+        <div class="card">
+          <h3>Study Planner</h3>
+          <p class="muted">Plan your daily study goals and topics efficiently.</p>
+          <div class="planner-controls">
+            <input id="taskText" type="text" placeholder="Add a subject or goal" />
+            <input id="taskTime" type="time" />
+            <button id="addTask" class="btn">Add Task</button>
+          </div>
+          <div id="planner" class="planner-list" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>Flashcards</h3>
+          <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-pressed="false">No cards yet — load sample content.</div>
+          <div class="card-controls">
+            <button id="prevCard" class="btn ghost">Prev</button>
+            <button id="flipCard" class="btn ghost">Flip</button>
+            <button id="nextCard" class="btn ghost">Next</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Timed Quiz</h3>
+          <p class="muted">Challenge yourself under pressure and measure your progress.</p>
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+            <select id="quizLen" title="Number of questions">
+              <option value="3">3 Qs</option>
+              <option value="5">5 Qs</option>
+              <option value="10">10 Qs</option>
+            </select>
+            <select id="quizTime" title="Time limit seconds">
+              <option value="60">60s</option>
+              <option value="120">120s</option>
+              <option value="300">5m</option>
+            </select>
+            <button id="startQuiz" class="btn">Start Quiz</button>
+          </div>
+
+          <div id="quizArea" style="margin-top:12px;display:none" aria-live="polite">
+            <p class="q" id="quizQ"></p>
+            <div class="choices" id="quizChoices"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <div class="small-muted">Time left: <strong id="timeLeft">0</strong>s</div>
+              <div style="width:40%"><div class="progress"><i id="quizProgress"></i></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card full">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="use-sample" class="btn">Load Sample Content</button>
+            <button id="exportData" class="btn ghost">Export Progress</button>
+            <button id="clear-data" class="btn ghost">Clear Saved Data</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="card">
+        <h3>Motivational Quote</h3>
+        <p class="muted" style="margin-top:8px;font-style:italic">“Discipline is the forge where focus is shaped into success.”</p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Your Progress</h3>
+        <div style="margin-top:8px">
+          <div class="stats">
+            <div class="stat"><div id="cardsCount">0</div><div class="small-muted">Flashcards</div></div>
+            <div class="stat"><div id="tasksCount">0</div><div class="small-muted">Planned Tasks</div></div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="small-muted">Streak</div>
+            <div style="font-weight:700;font-size:18px" id="streak">0</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <footer>🔥 FocusForge — Build strong study habits, sharpen your mind, and succeed with focus. 🔥</footer>
+  </div>
+
+  <script>
+    // -------------------------
+    // Data & persistence
+    // -------------------------
+    const STORAGE_KEY = 'focusforge-v1'
+    const state = { tasks: [], cards: [], stats: { streak: 0 } }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) }
+    function loadState() { const s = localStorage.getItem(STORAGE_KEY); if (s) Object.assign(state, JSON.parse(s)) }
+
+    // -------------------------
+    // Planner UI
+    // -------------------------
+    const plannerEl = document.getElementById('planner')
+    function renderPlanner() {
+      plannerEl.innerHTML = ''
+      state.tasks.forEach((t, i) => {
+        const item = document.createElement('div')
+        item.className = 'plan-item' + (t.done ? ' done' : '')
+        item.innerHTML = `
+          <div class="plan-left">
+            <strong>${escapeHtml(t.title)}</strong>
+            <div class="muted">${t.time || ''}</div>
+          </div>
+          <div class="plan-actions">
+            <button class="btn ghost" data-act="toggle" data-i="${i}">${t.done ? 'Undo' : 'Done'}</button>
+            <button class="btn ghost" data-act="del" data-i="${i}">Delete</button>
+          </div>
+        `
+        plannerEl.appendChild(item)
+      })
+      document.getElementById('tasksCount').textContent = state.tasks.length
+    }
+
+    document.getElementById('addTask').addEventListener('click', () => {
+      const title = document.getElementById('taskText').value.trim()
+      const time = document.getElementById('taskTime').value
+      if (!title) { alert('Enter a task'); return }
+      state.tasks.push({ title, time, done: false })
+      document.getElementById('taskText').value = ''
+      document.getElementById('taskTime').value = ''
+      renderPlanner(); save()
+    })
+
+    plannerEl.addEventListener('click', (e) => {
+      const b = e.target.closest('button')
+      if (!b) return
+      const act = b.dataset.act, i = Number(b.dataset.i)
+      if (act === 'del') { state.tasks.splice(i, 1); renderPlanner(); save(); }
+      if (act === 'toggle') { state.tasks[i].done = !state.tasks[i].done; renderPlanner(); save(); }
+    })
+
+    // -------------------------
+    // Flashcards UI
+    // -------------------------
+    let currentCard = 0, cardFlipped = false
+    const flashEl = document.getElementById('flashcard')
+
+    function renderCard() {
+      if (!state.cards.length) {
+        flashEl.textContent = 'No cards yet — load sample content.'
+        document.getElementById('cardsCount').textContent = 0
+        return
+      }
+      currentCard = ((currentCard % state.cards.length) + state.cards.length) % state.cards.length
+      const c = state.cards[currentCard]
+      flashEl.textContent = cardFlipped ? c.a : c.q
+      flashEl.setAttribute('aria-pressed', String(cardFlipped))
+      document.getElementById('cardsCount').textContent = state.cards.length
+    }
+
+    document.getElementById('flipCard').addEventListener('click', () => { cardFlipped = !cardFlipped; renderCard() })
+    document.getElementById('nextCard').addEventListener('click', () => { if (!state.cards.length) return; currentCard = (currentCard + 1) % state.cards.length; cardFlipped = false; renderCard() })
+    document.getElementById('prevCard').addEventListener('click', () => { if (!state.cards.length) return; currentCard = (currentCard - 1 + state.cards.length) % state.cards.length; cardFlipped = false; renderCard() })
+    flashEl.addEventListener('click', () => { cardFlipped = !cardFlipped; renderCard() })
+    flashEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cardFlipped = !cardFlipped; renderCard() } })
+
+    // -------------------------
+    // Quick Quiz
+    // -------------------------
+    let quizTimer = null, quizRemaining = 0, quizQuestions = [], quizIndex = 0, quizCorrect = 0
+    function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+    function startQuiz() {
+      const len = Number(document.getElementById('quizLen').value)
+      const time = Number(document.getElementById('quizTime').value)
+      if (state.cards.length < 1) { alert('Add flashcards to run a quiz'); return }
+      quizQuestions = shuffle(state.cards).slice(0, Math.min(len, state.cards.length))
+      quizIndex = 0; quizCorrect = 0; quizRemaining = time
+      document.getElementById('quizArea').style.display = 'block'
+      document.getElementById('timeLeft').textContent = quizRemaining
+      showQuizQuestion()
+      clearInterval(quizTimer)
+      quizTimer = setInterval(() => { quizRemaining--; document.getElementById('timeLeft').textContent = quizRemaining; if (quizRemaining <= 0) endQuiz() }, 1000)
+    }
+
+    function showQuizQuestion() {
+      const qEl = document.getElementById('quizQ'), choicesEl = document.getElementById('quizChoices')
+      if (!quizQuestions.length || quizIndex >= quizQuestions.length) return endQuiz()
+      const q = quizQuestions[quizIndex]
+      qEl.textContent = (quizIndex + 1) + '. ' + q.q
+      const choices = [q.a]
+      while (choices.length < 3 && state.cards.length > 1) {
+        const c = state.cards[Math.floor(Math.random() * state.cards.length)].a
+        if (!choices.includes(c)) choices.push(c)
+        if (state.cards.length === 1) break
+      }
+      while (choices.length < 3) choices.push('—')
+      const shuffled = shuffle(choices)
+      choicesEl.innerHTML = ''
+      shuffled.forEach(ch => {
+        const d = document.createElement('div'); d.className = 'choice'; d.tabIndex = 0; d.textContent = ch
+        d.addEventListener('click', () => { handleAnswer(d, q) })
+        d.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAnswer(d, q) })
+        choicesEl.appendChild(d)
+      })
+      updateProgressBar()
+    }
+
+    function handleAnswer(el, q) {
+      if (el.classList.contains('correct') || el.classList.contains('wrong')) return
+      if (el.textContent === q.a) { el.classList.add('correct'); quizCorrect++ }
+      else { el.classList.add('wrong'); Array.from(document.querySelectorAll('.choice')).forEach(c => { if (c.textContent === q.a) c.classList.add('correct') }) }
+      setTimeout(() => { quizIndex++; if (quizIndex < quizQuestions.length) showQuizQuestion(); else endQuiz() }, 700)
+    }
+
+    function endQuiz() { clearInterval(quizTimer); document.getElementById('quizArea').style.display = 'none'; alert('Quiz finished — score: ' + quizCorrect + ' / ' + quizQuestions.length); state.stats.streak = (state.stats.streak || 0) + 1; document.getElementById('streak').textContent = state.stats.streak; save() }
+    function updateProgressBar() { const total = Math.max(1, quizQuestions.length); const percent = Math.round((quizIndex / total) * 100); document.getElementById('quizProgress').style.width = percent + '%' }
+
+    document.getElementById('startQuiz').addEventListener('click', startQuiz)
+
+    // -------------------------
+    // Sample + export + clear
+    // -------------------------
+    document.getElementById('use-sample').addEventListener('click', () => {
+      state.cards = [
+        { q: 'What is the powerhouse of the cell?', a: 'Mitochondria' },
+        { q: 'Speed of light in vacuum (approx.)', a: '3 × 10^8 m/s' },
+        { q: 'Formula for area of a circle', a: 'πr²' },
+        { q: 'Capital of France', a: 'Paris' },
+        { q: 'Who wrote "Romeo and Juliet"?', a: 'William Shakespeare' }
+      ]
+      state.tasks = [ { title: 'Math — Integrals practice', time: '18:00', done: false }, { title: 'History — Mughal Empire notes', time: '20:00', done: false } ]
+      state.stats.streak = state.stats.streak || 0
+      save(); renderPlanner(); renderCard(); alert('Sample data loaded — try flashcards & quick quiz!')
+    })
+
+    document.getElementById('exportData').addEventListener('click', () => { const payload = JSON.stringify(state, null, 2); const blob = new Blob([payload], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'focusforge-data.json'; a.click(); URL.revokeObjectURL(url) })
+
+    document.getElementById('clear-data').addEventListener('click', () => { if (!confirm('Clear all saved progress?')) return; localStorage.removeItem(STORAGE_KEY); state.tasks = []; state.cards = []; state.stats = { streak: 0 }; renderPlanner(); renderCard(); save() })
+
+    // -------------------------
+    // Get Started (scroll to planner)
+    // -------------------------
+    document.getElementById('getStarted').addEventListener('click', () => { document.getElementById('taskText').focus(); window.scrollTo({ top: document.getElementById('taskText').getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }) })
+
+    // -------------------------
+    // Utilities & init
+    // -------------------------
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]) }
+
+    loadState(); renderPlanner(); renderCard(); document.getElementById('streak').textContent = state.stats.streak || 0; document.getElementById('cardsCount').textContent = state.cards.length; document.getElementById('tasksCount').textContent = state.tasks.length
+  </script>
+
+  <!-- Theme switcher persistence -->
+  <script>
+    (function(){
+      const root = document.body;
+      const SWITCH_KEY = 'focusforge-theme';
+      const saved = localStorage.getItem(SWITCH_KEY) || 'theme-energetic';
+      root.classList.remove('theme-energetic','theme-calm','theme-focus');
+      root.classList.add(saved);
+
+      document.querySelectorAll('#themeSwitcher [data-theme]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const t = btn.getAttribute('data-theme');
+          root.classList.remove('theme-energetic','theme-calm','theme-focus');
+          root.classList.add(t);
+          localStorage.setItem(SWITCH_KEY, t);
+        });
+      });
+
+      document.addEventListener('keydown', (e)=>{
+        if(e.key==='1'){ root.classList.remove('theme-calm','theme-focus'); root.classList.add('theme-energetic'); localStorage.setItem(SWITCH_KEY,'theme-energetic') }
+        if(e.key==='2'){ root.classList.remove('theme-energetic','theme-focus'); root.classList.add('theme-calm'); localStorage.setItem(SWITCH_KEY,'theme-calm') }
+        if(e.key==='3'){ root.classList.remove('theme-energetic','theme-calm'); root.classList.add('theme-focus'); localStorage.setItem(SWITCH_KEY,'theme-focus') }
+      });
+    })();
+  </script>
+</body>
+</html>
